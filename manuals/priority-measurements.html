@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アジ計数装置 最優先3項目の測定手順書</title>
+<style>
+:root{--ink:#10222b;--mut:#51636d;--line:#d5e0e6;--acc:#0b6580;--bg:#f6f9fb;--surface:#fff;--soft:#eaf2f6;--warnbg:#fff4e0;--okbg:#e6f6ee;--ngbg:#fde8e8;--link:#0b6580;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e4eff3;--mut:#9bb3be;--line:#26414d;--bg:#0c1a21;--surface:#12262f;--soft:#1b3440;--warnbg:#3a2f12;--okbg:#12301f;--ngbg:#3a1e1a;--link:#5cc3de}}
+a{color:var(--link)}input,select{background:var(--surface);color:var(--ink)}
+.warn a{color:var(--link)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.25rem;margin:2em 0 .5em;border-left:6px solid var(--acc);padding-left:10px}h3{font-size:1.05rem;margin:1.4em 0 .3em}
+.sub{color:var(--mut)}.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn{background:var(--warnbg);border-color:#f0c878}.ok{background:var(--okbg)}.ng{background:var(--ngbg)}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.93rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.tw{overflow-x:auto}ol,ul{padding-left:1.3em}li{margin:.25em 0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+button.dl{padding:8px 14px;border:1px solid var(--acc);background:var(--surface);color:var(--acc);border-radius:8px;font:inherit;cursor:pointer}input{width:100%;min-width:70px;padding:5px;border:1px solid #9db3be;border-radius:6px;font:inherit}
+.res{font-weight:700}svg{max-width:100%;height:auto}
+</style></head><body><main>
+<h1>最優先3項目の測定手順書</h1>
+<p class="sub">アジ計数装置の設計の前提を、基板や筐体を作る前に、少ない費用(必須の部品で約0.6〜1.4万円、下の購入リスト)で確かめる手順です。測るのは、(A) 素子の寸法とホルダへのはまり方、(B) フォトダイオードの光電流、(C) 実際のアジが赤外線をどれだけ遮るか、の3つです。この順に進めてください。ここまでの数字は計算とシミュレーションの値で、<b>実測はまだ1つもありません</b>。</p>
+
+<div class="box warn"><b>安全と注意</b><ul>
+<li>赤外線LEDの光は、目に見えません。点灯中のLEDをのぞき込まないでください。確認はスマホのカメラ(白く光って映ります)で行います。</li>
+<li>電源は、USB 5 V(スマホ充電器やパソコン)だけを使います。コンセントの電圧(AC)は使いません。</li>
+<li>水と電気を近づけない。LEDとPDの足は、シリコーンやテープで水から離すか、水に入れる前に防水してください。テスタも濡らさない。</li>
+<li>LEDの電流は、必ず抵抗(56 Ω)を通します。抵抗なしで電源につなぐと、LEDが壊れます。</li>
+<li>生きた魚を使う試験は、この手順書の範囲外です(まず死んだ魚で確かめます)。魚の扱いは、漁協や所属先のルールに従ってください。</li></ul></div>
+
+<div class="box"><h3 style="margin-top:0">記録シート</h3>
+<p>測定値は、この下の各項の表と同じ並びで記録してください(寸法とはまり、光電流、魚の遮光)。</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0">
+</div>
+<p class="sub" id="dlNote" style="display:none"></p>
+<p class="sub">このページでは、設計ファイル(STL・Gerber・表計算など)は配布していません。</p>
+<p class="sub">このページに入力しても、値は保存されません。</p></div>
+<div class="box" style="border:2px solid #d98a00"><b>管を買う前に、大きいアジの体高を測ってください。</b> 対象は平均 15〜20 cm です。設計は約 15 cm(体高 約 33 mm)を前提に、内径 40 mm の管にしています。比例で見積もると、20 cm のアジは体高 約 44 mm で、<b>管を通れない恐れ</b>があります(見積もりで、実測ではありません)。</div>
+<h2>0 用意するもの(費用は下の「購入リスト」)</h2>
+<div class="tw"><table>
+<tr><th>品</th><th>数</th><th>メモ</th></tr>
+<tr><td>赤外線LED TSHG6200(850 nm、5 mm)</td><td>2〜4</td><td>本番と同じ型番にする。他の型番では結果が使えません。</td></tr>
+<tr><td>フォトダイオード SFH 203 FA(5 mm)</td><td>2〜4</td><td>同上。足の長い方がアノードではなく、<b>カソードに印</b>があります。データシートで確認。</td></tr>
+<tr><td>抵抗 56 Ω、100 kΩ(1/4 W)</td><td>各2</td><td>56 Ω = LED電流用、100 kΩ = 光電流を電圧に変える用。</td></tr>
+<tr><td>テスタ(デジタル、直流 mV まで読めるもの)</td><td>1</td><td>入力抵抗 10 MΩ のもの。100 kΩ に対して誤差は約1%。</td></tr>
+<tr><td>ノギス(0.05 mm 読み)</td><td>1</td><td>素子の寸法用。</td></tr>
+<tr><td>USB電源(5 V)とUSBケーブル、ブレッドボード、ジャンパ線</td><td>1式</td><td>USBケーブルの先を切って線を出すか、USB端子の変換基板を使う。</td></tr>
+<tr><td>3Dプリンタ(黒フィラメント)で印刷したもの</td><td></td><td><code>sensor_holder_test_coupon.stl</code>(必須)。次に <code>sensor_holder_print_half.stl</code> ×2 と、<b>透明アクリル管(外径45、内径40)</b>約120 mm(B・Cで使う。無ければ、下の「簡易版」で)。</td></tr>
+<tr><td>黒テープ、黒シリコーン、洗浄した水槽またはバケツ、海水</td><td></td><td>光が回り込まない暗箱として、黒い箱や段ボールと黒テープも。</td></tr>
+<tr><td>死んだ新しいアジ(約15 cm、数匹)</td><td>2〜3</td><td>Cで使う。鮮度で透け方が変わるため、<b>新しいもの</b>と、<b>数時間置いたもの</b>の両方があると良い。</td></tr>
+</table></div>
+
+<h2>A 素子の寸法とホルダへのはまり方(最初に。電気は少しだけ)</h2>
+<p class="sub">なぜ: ホルダの設計(ポケット φ5.2、深さ4、スリット φ3)と基板の位置は、素子の寸法を<b>推定</b>で決めています。ここが外れると、印刷し直しになります。</p>
+<h3>A-1 寸法を測る(各素子で2個以上)</h3>
+<div class="tw"><table>
+<tr><th>測る所</th><th>設計の前提</th><th>LED 1</th><th>LED 2</th><th>PD 1</th><th>PD 2</th><th>合格の目安</th></tr>
+<tr><td>胴の直径(つばより先)</td><td>≦5.0〜5.1 mm</td><td></td><td></td><td></td><td></td><td>5.2 mm のポケットに無理なく入る(5.15 以下)</td></tr>
+<tr><td>つばの直径</td><td>約5.8 mm</td><td></td><td></td><td></td><td></td><td>6.0 mm ピッチで隣と当たらない(5.9 以下)</td></tr>
+<tr><td>先端からつばの下面まで(長さ)</td><td>LED 約8、PD 約5〜6 mm(推定)</td><td></td><td></td><td></td><td></td><td>記録のみ(下のA-3で使う)</td></tr>
+<tr><td>つばの厚み</td><td>約1 mm</td><td></td><td></td><td></td><td></td><td>記録のみ</td></tr>
+<tr><td>足の間隔</td><td>2.54 mm</td><td></td><td></td><td></td><td></td><td>2.54 ±0.2 mm(基板の穴 φ0.9)</td></tr>
+<tr><td>足の太さ</td><td>≦0.7 mm</td><td></td><td></td><td></td><td></td><td>φ0.9 の穴に通る</td></tr>
+</table></div>
+<h3>A-2 試験片に差す</h3>
+<ol>
+<li><code>sensor_holder_test_coupon.stl</code> を黒フィラメントで印刷する(向きはそのまま)。</li>
+<li>LEDを、ドーム側から、ポケットに指で押し込む。<b>工具で押さない</b>(割れる)。PDも同様にもう1つの穴へ。</li>
+<li>確認する:
+<ul><li>すっと入るか(きつい、ガタガタのどちらでもない)。きつければ、ポケット径を+0.1 mm して印刷し直す。</li>
+<li>先端が、ポケットの底(スリットの手前の段)に当たって止まるか。</li>
+<li>ドームの先が、スリット側に少し入るか(光軸が合う)。スリット越しに、反対側が見えるか。</li></ul></li>
+</ol>
+<h3>A-3 つばの浮きを測る(重要)</h3>
+<p>止まった状態で、ホルダの外面からつばの下面までの距離を、ノギスの深さ棒で測ります。</p>
+<div class="tw"><table><tr><th></th><th>推定</th><th>実測1</th><th>実測2</th><th>判断</th></tr>
+<tr><td>LED</td><td>4〜5 mm</td><td></td><td></td><td rowspan="2">この値が、センサ基板の位置(ホルダの面からの距離)になります。基板上の部品や耳と干渉しない余裕は 10 mm 以上あるので、<b>2〜10 mm なら設計変更は不要</b>。外れたら知らせてください。</td></tr>
+<tr><td>PD</td><td>約2 mm</td><td></td><td></td></tr></table></div>
+<h3>A-4 黒フィラメントが赤外線を通さないか</h3>
+<p>黒いフィラメントでも、赤外線は透けることがあります。壁越しに光が漏れると、魚がいなくても受光が下がらず、計数できません。</p>
+<ol>
+<li>下のBの回路を組み、LEDを試験片の穴の1つに、PDをもう1つの穴に差す。2つの穴は壁(材料の厚み 約6.5 mm)で隔たれている。</li>
+<li>暗箱の中で、壁越しの電圧(V<sub>漏れ</sub>)を測る。</li>
+<li>LEDとPDを、同じ向きでスリットを通して向かい合わせ、電圧(V<sub>直</sub>)を測る(試験片の厚み以外は同条件)。</li>
+</ol>
+<div class="box">合格: V<sub>漏れ</sub> ÷ V<sub>直</sub> が <b>1%以下</b>。数%あるなら、フィラメントを替える、壁を厚くする、スリット以外を黒塗装する、のいずれかが必要です。</div>
+
+<h2>B フォトダイオードの光電流(受光が足りるか)</h2>
+<p class="sub">なぜ: 設計は、光電流 約6 µA(出力で約1 V)を見込んでいます。これは計算で、海水・管・汚れは入っていません。</p>
+<h3>B-1 回路(ブレッドボードでよい。増幅回路は不要)</h3>
+<pre style="background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:.9rem;line-height:1.5">LED側:  +5V ──[56Ω]──▶|── GND        (▶| = 赤外線LED。長い足 = アノード側が56Ω側)
+
+PD側:   +5V ──┤◀── PDのカソード(印のある足)
+              PDのアノード ──[100kΩ]── GND
+              テスタ(直流V)を、100kΩの両端に当てる</pre>
+<ul><li>LED側: +5 V → 56 Ω → LEDのアノード(長い足)→ LEDのカソード → GND。電流は約 (5−1.4)/56 ≒ 64 mA、つまり本番(約42〜49 mA)より少し多めです。<b>56 Ωの両端の電圧 ÷ 56 でLED電流を実測</b>して記録してください(本番に合わせて、約45 mAになるよう抵抗を調整する)。</li>
+<li>PD側: +5 V → PDのカソード、PDのアノード → 100 kΩ → GND。光電流 I = (100 kΩの両端の電圧) ÷ 100 kΩ。6 µA なら 0.6 V です。</li>
+<li>本番のPDの逆バイアスは約0.8 V(+3.3 V 側と、増幅回路の入力 約2.5 V の差)で、ここの5 Vより小さいため、<b>ここの結果は、本番より少し高めに出ます</b>。下の判定は、その分を見込んでいます。</li></ul>
+
+<h3>B-2 配置(2通り。可能なら①)</h3>
+<ol>
+<li><b>① 本番どおり</b>: ホルダ2個で透明アクリル管をはさみ、LEDとPDを向かい合わせに差す(ビーム1本分)。管に海水を満たす。距離は設計で 50.6 mm。</li>
+<li><b>② 簡易版</b>(管やホルダが無いとき): LEDとPDを、定規の上に、<b>先端を50.6 mm 離して</b>向かい合わせに固定。その間に、内径40 mm の透明容器(外径45のアクリル管や、プラコップ)を置き、海水を満たす。光軸を合わせるため、黒テープで筒をつくる。</li></ol>
+<p>どちらも、<b>暗箱の中</b>(窓の無い部屋、箱と黒布)で測ります。</p>
+
+<h3>B-3 測る(各条件で、30秒おきに3回読み、平均)</h3>
+<div class="tw"><table>
+<tr><th>条件</th><th>LED</th><th>100 kΩの電圧 [V]</th><th>光電流 [µA]</th><th>メモ</th></tr>
+<tr><td>(1) 暗(LEDを消す)= 迷光・外光</td><td>OFF</td><td><input id="b1" type="number" step="any"></td><td class="res" id="b1r"></td><td>暗箱が不十分だと、ここが大きい</td></tr>
+<tr><td>(2) 空気のみ(管は空)</td><td>ON</td><td><input id="b2" type="number" step="any"></td><td class="res" id="b2r"></td><td></td></tr>
+<tr><td>(3) 管に清浄な海水</td><td>ON</td><td><input id="b3" type="number" step="any"></td><td class="res" id="b3r"></td><td><b>これが基準(I0)</b></td></tr>
+<tr><td>(4) 汚れた海水(魚を入れて30分後の水、または少し濁らせる)</td><td>ON</td><td><input id="b4" type="number" step="any"></td><td class="res" id="b4r"></td><td></td></tr>
+<tr><td>(5) 管の窓を指でこすって汚した(または油膜)</td><td>ON</td><td><input id="b5" type="number" step="any"></td><td class="res" id="b5r"></td><td></td></tr>
+<tr><td>(6) 外光(昼の窓際など、LED OFF)</td><td>OFF</td><td><input id="b6" type="number" step="any"></td><td class="res" id="b6r"></td><td>外光の余裕。直射日光が管に当たる状況で</td></tr>
+<tr><td>LED電流の実測 [mA](56 Ωの両端 V ÷ 56 × 1000)</td><td></td><td><input id="bi" type="number" step="any" placeholder="56Ωの両端 [V]"></td><td class="res" id="bir"></td><td>45 mA 前後か</td></tr>
+</table></div>
+<div class="box" id="bj">数値を入れると、ここに判定が出ます。</div>
+<h4>判定の基準</h4>
+<ul><li>(3) 清浄な海水で、光電流 <b>5 µA 以上</b>: 良好(設計の見込みどおり)。</li>
+<li><b>3〜5 µA</b>: 可。出力の振れは 0.45〜0.75 V で足りる。ただし汚れの余裕が小さいので、Rf を 330 kΩ に替える案を検討。</li>
+<li><b>3 µA 未満</b>: 設計の変更が必要(LED電流を上げる、ピッチや距離、管の壁を薄くする、Rf を上げる、集光レンズなど)。知らせてください。</li>
+<li>(4)(5): (3) の <b>70%以上</b>残れば良い。大きく落ちるなら、窓の掃除間隔が短くなる。</li>
+<li>(6) 外光: <b>16 µA 以上</b>で、アンプが飽和します。5 µA を超える場合は、遮光カバーが要ります。</li>
+<li>本番は、PDの逆バイアスが小さいので、実際の値は、ここの値より<b>数%〜10%低い</b>と見ておく。</li></ul>
+
+<h2>C 実際のアジが赤外線を遮るか(最も大事)</h2>
+<p class="sub">なぜ: 計数は、魚が光を<b>40%以上</b>遮ることを前提にしています(しきい値)。合成試験では、70%しか遮らない魚で計数が0になりました。魚体(特に尾びれ、薄い部分)の実測がありません。</p>
+<h3>C-1 配置</h3>
+<p>Bの配置(①または②)と同じにします。ビーム1本分、清浄な海水、暗箱の中。測る前に、B-3(3) の基準 I0 を<b>必ず同じ日に</b>測り直します。</p>
+<h3>C-2 手順</h3>
+<ol>
+<li>I0(海水のみ)を測る。LEDを消した値(迷光)も測る。</li>
+<li>死んだアジを、管の中(海水の中)で、ビームの位置にくるように置く。糸で吊るすか、ピンセットでつまむ。<b>魚体の位置が変わらないよう固定</b>する。</li>
+<li>次の部位を、1つずつビームに当てて測る。向きは、<b>体の側面を向ける</b>(背・腹方向に光が通る向き)と、<b>背を向ける</b>(横方向に光が通る向き)の両方。</li>
+<li>各部位で、3回読んで平均する。</li></ol>
+<div class="tw"><table>
+<tr><th>部位</th><th>向き</th><th>電圧 [V]</th><th>残る光 T [%]</th><th>遮光 [%]</th><th>判定</th></tr>
+<tr><td>胴の中央(最も厚い)</td><td>側面</td><td><input class="cv" data-r="0" type="number" step="any"></td><td class="res" data-t="0"></td><td class="res" data-b="0"></td><td class="res" data-j="0"></td></tr>
+<tr><td>胴の中央</td><td>背</td><td><input class="cv" data-r="1" type="number" step="any"></td><td class="res" data-t="1"></td><td class="res" data-b="1"></td><td class="res" data-j="1"></td></tr>
+<tr><td>頭(目の後ろ)</td><td>側面</td><td><input class="cv" data-r="2" type="number" step="any"></td><td class="res" data-t="2"></td><td class="res" data-b="2"></td><td class="res" data-j="2"></td></tr>
+<tr><td>腹(薄い部分)</td><td>側面</td><td><input class="cv" data-r="3" type="number" step="any"></td><td class="res" data-t="3"></td><td class="res" data-b="3"></td><td class="res" data-j="3"></td></tr>
+<tr><td>尾の付け根(細い所)</td><td>側面</td><td><input class="cv" data-r="4" type="number" step="any"></td><td class="res" data-t="4"></td><td class="res" data-b="4"></td><td class="res" data-j="4"></td></tr>
+<tr><td>尾びれ(薄い膜)</td><td>側面</td><td><input class="cv" data-r="5" type="number" step="any"></td><td class="res" data-t="5"></td><td class="res" data-b="5"></td><td class="res" data-j="5"></td></tr>
+<tr><td>背びれ・胸びれ</td><td>側面</td><td><input class="cv" data-r="6" type="number" step="any"></td><td class="res" data-t="6"></td><td class="res" data-b="6"></td><td class="res" data-j="6"></td></tr>
+</table></div>
+<div class="box">基準の電圧(海水のみ、LED ON) <input id="c0" type="number" step="any" style="width:160px" placeholder="V"> と、LED OFF の電圧(迷光) <input id="cd" type="number" step="any" style="width:160px" placeholder="V"></div>
+<div class="box" id="cj">数値を入れると、ここに判定が出ます。</div>
+<h4>判定の基準(設計との関係)</h4>
+<ul><li><b>胴の中央・頭・腹が、遮光 60%以上</b>(残る光 40%以下)で、<b>尾の付け根でも 40%以上</b>: 設計どおりで進められます。尾びれだけが透けても、胴が遮れば数えられます(計数は、先頭の胴が複数のビームを遮ることで判定)。</li>
+<li>胴の中央が、遮光 <b>40〜60%</b>: しきい値(40%)の近くです。ビームの電流を上げる、LEDを増やす、しきい値を下げる(ただし泡の誤計数が増える)の検討が要ります。知らせてください。</li>
+<li>胴の中央が、遮光 <b>40%未満</b>: 方式の見直しが必要です(波長を替える、カメラ式など)。</li>
+<li>新しい魚と、数時間置いた魚で差が大きい場合は、鮮度の影響として記録。</li>
+<li>水の中の<b>泡</b>(小さな気泡を入れて測る)の遮光率も、1回記録しておくと、泡と魚の区別の基準になります(泡は魚より小さく、遮光が弱く、短時間のはず)。</li></ul>
+<h3>C-3 もう1つ: 魚が管の中を動く様子(撮影だけ)</h3>
+<p>可能なら、実際のポンプと管で、魚が流れる様子を、スマホで<b>横から動画(60 fps)</b>撮影してください。見るのは、(a) 魚の向き(縦か斜めか)、(b) 速度(定規を管に貼っておき、通過時間から求める)、(c) 魚どうしの間隔、(d) 気泡の量。速度は、0.5 m/s 以上かが大事です(0.4 m/s 以下は取りこぼすことが合成試験で分かっています)。</p>
+
+<h2>購入リスト</h2>
+<p class="sub">価格は仮定です(税・送料を除く)。DigiKey、Mouser は送料が別にかかります。購入時に必ず確認してください。</p>
+<div class="tw"><table><tr><th>区分</th><th>品名</th><th>数量</th><th>小計の目安</th><th>用途</th><th>購入先の例</th></tr>
+<tr><td>必須</td><td>赤外線LED TSHG6200(5 mm、850 nm)<br><span class="sub">検索: TSHG6200</span></td><td>4 個</td><td>¥600〜1,000</td><td>A,B,C</td><td>DigiKey / Mouser</td></tr>
+<tr><td>必須</td><td>フォトダイオード SFH 203 FA(5 mm)<br><span class="sub">検索: SFH 203 FA</span></td><td>4 個</td><td>¥400〜800</td><td>A,B,C</td><td>DigiKey / Mouser</td></tr>
+<tr><td>必須</td><td>金属皮膜抵抗キット(1/4 W、E12系列、56 Ω・100 kΩ・330 kΩ・47 Ω・68 Ω を含むもの)<br><span class="sub">検索: 抵抗 キット 1/4W E12 金属皮膜</span></td><td>1 セット</td><td>¥600〜1,200</td><td>B</td><td>Amazon / 秋月電子</td></tr>
+<tr><td>必須</td><td>ブレッドボード(400穴)<br><span class="sub">検索: ブレッドボード 400穴</span></td><td>1 枚</td><td>¥300〜600</td><td>B,C</td><td>Amazon / 秋月電子</td></tr>
+<tr><td>必須</td><td>ジャンパ線(オス-オス、単線のセット)<br><span class="sub">検索: ジャンパワイヤ オスオス</span></td><td>1 セット</td><td>¥400〜800</td><td>B,C</td><td>Amazon</td></tr>
+<tr><td>必須</td><td>USB 5 V の供給(USB端子の変換基板、または切れるUSBケーブル)<br><span class="sub">検索: USB ブレークアウト 変換基板 Type-C</span></td><td>1 個</td><td>¥300〜700</td><td>B,C</td><td>Amazon / 秋月電子</td></tr>
+<tr><td>必須</td><td>黒シリコーン(接着用)<br><span class="sub">検索: 黒 シリコーン コーキング 小</span></td><td>1 本</td><td>¥500〜1,000</td><td>A,B,C</td><td>ホームセンター / Amazon</td></tr>
+<tr><td>必須</td><td>黒ビニールテープ(または黒い自己融着テープ)<br><span class="sub">検索: 黒 ビニールテープ</span></td><td>2 巻</td><td>¥300〜600</td><td>B,C</td><td>ホームセンター</td></tr>
+<tr><td>必須</td><td>暗箱の材料(黒い段ボール箱、黒画用紙、黒布)<br><span class="sub">検索: 黒 画用紙 / 黒 布</span></td><td>1 式</td><td>¥200〜600</td><td>B,C</td><td>100円ショップ</td></tr>
+<tr><td>必須</td><td>透明な容器または透明アクリル管(外径45・内径40 mm、長さ約150 mm)<br><span class="sub">検索: アクリルパイプ 外径45 内径40 透明</span></td><td>1 本</td><td>¥1,500〜4,000</td><td>B,C</td><td>Amazon / モノタロウ</td></tr>
+<tr><td>必須</td><td>ピンセットと糸(魚を固定する)<br><span class="sub">検索: ピンセット 先細</span></td><td>1 式</td><td>¥200〜500</td><td>C</td><td>100円ショップ</td></tr>
+<tr><td>必須</td><td>新しいアジ(死んだもの、約15 cm)<br><span class="sub">検索: アジ 鮮魚</span></td><td>3 匹</td><td>¥300〜900</td><td>C</td><td>鮮魚店 / 市場</td></tr>
+<tr><td>必須</td><td>海水(または人工海水の素)<br><span class="sub">検索: 人工海水 / 汲み置き</span></td><td>1 式</td><td>¥0〜1,500</td><td>B,C</td><td>汲む / ペット用品店</td></tr>
+<tr><td>持っていれば不要</td><td>デジタルテスタ(直流 mV が読め、入力抵抗 10 MΩ のもの)<br><span class="sub">検索: デジタルマルチメータ 入力抵抗 10MΩ</span></td><td>1 台</td><td>¥1,500〜4,000</td><td>A,B,C</td><td>Amazon / ホームセンター</td></tr>
+<tr><td>持っていれば不要</td><td>ノギス(0.05 mm読み、深さ棒付き)<br><span class="sub">検索: デジタルノギス 深さ測定</span></td><td>1 個</td><td>¥1,000〜3,000</td><td>A</td><td>Amazon / ホームセンター</td></tr>
+<tr><td>持っていれば不要</td><td>3Dプリンタ用の黒フィラメント(1 kg)<br><span class="sub">検索: PLA 黒 1kg / PETG 黒</span></td><td>1 巻</td><td>¥2,000〜3,500</td><td>A,B</td><td>Amazon</td></tr>
+<tr><td>持っていれば不要</td><td>USB 5 V の充電器(スマホ充電器など)<br><span class="sub">検索: USB充電器 5V 1A以上</span></td><td>1 個</td><td>¥0〜1,000</td><td>B,C</td><td>手持ち</td></tr>
+<tr><td>あれば良い</td><td>スマホ用の三脚(動画撮影用)<br><span class="sub">検索: スマホ 三脚 小型</span></td><td>1 個</td><td>¥0〜1,500</td><td>C</td><td>手持ち / Amazon</td></tr>
+</table></div>
+<div class="box"><b>合計(税・送料別)</b><br>必須: <b>約 5,600〜14,200 円</b>(最大の項目は、透明アクリル管。本番にもそのまま使えます)<br>手持ちが無ければ追加: テスタ、ノギス、黒フィラメント、USB充電器で 約 4,500〜11,500 円<br>あれば良い: スマホ三脚(0〜1,500 円)<br>手持ちの工具が揃っていれば、約0.6〜1.4万円、全部買い足すと最大約2.7万円です。</div>
+<h2>記録と知らせ方</h2>
+<p>上の記録シートに入力し、<b>シート「D 送付用まとめ」の数値</b>を、知らせてください。シートを使わない場合は、上の表の数値を、そのまま知らせてください。次の項目が揃っていれば、設計の修正に使えます: A-1 の寸法、A-3 のつばの浮き、A-4 の漏れ比、B-3 の(1)〜(6) と LED 電流、C-2 の各部位と I0。数値から、基板の位置、Rf、しきい値、LED電流を見直します。</p>
+<div class="box warn"><b>この手順書でも分からないこと</b> 本番の基板(増幅回路を含む)の実際の雑音と飽和、魚が連続して流れるときの数え間違い、使う場所(船の上、陸の上、店舗など)での防水・汚れ・外光の長期の影響は、別の試験が要ります(優先度「高」以降)。</div>
+
+<div class="relbox" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0;font-size:15px;line-height:1.7"><b>関連資料</b><ul style="margin:6px 0 0;padding-left:1.2em"><li><a href="../overview/overview-for-fishers.html">アジ計数装置のしくみ</a> — しくみと全体の流れ</li><li><a href="../design/technical-reference.html">技術資料(エンジニア向け)</a> — 回路、部品表、コード、3Dデータ、検証、Androidアプリ</li><li><a href="assembly.html">組み立て手順書</a> — つくる順番</li><li><a href="app-usage.html">アジ計数アプリ 使い方手順書</a> — スマホアプリの使い方</li><li><a href="hardware-verification.html">実機確認手順書</a> — 段階1〜8の実機確認</li></ul></div></main></body></html>

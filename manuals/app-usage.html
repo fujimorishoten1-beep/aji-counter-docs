@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アジ計数アプリ 使い方手順書</title>
+<style>
+:root{--ink:#10222b;--mut:#51636d;--line:#d5e0e6;--acc:#0b6580;--bg:#f6f9fb;--surface:#fff;--soft:#eaf2f6;--warnbg:#fff4e0;--okbg:#e6f6ee;--ngbg:#fde8e8;--link:#0b6580;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e4eff3;--mut:#9bb3be;--line:#26414d;--bg:#0c1a21;--surface:#12262f;--soft:#1b3440;--warnbg:#3a2f12;--okbg:#12301f;--ngbg:#3a1e1a;--link:#5cc3de}}
+a{color:var(--link)}input,select{background:var(--surface);color:var(--ink)}
+.warn a{color:var(--link)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.25rem;margin:2em 0 .5em;border-left:6px solid var(--acc);padding-left:10px}h3{font-size:1.05rem;margin:1.2em 0 .3em}
+.sub{color:var(--mut)}.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn{background:var(--warnbg);border-color:#f0c878}.ok{background:var(--okbg)}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.93rem}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--soft)}.tw{overflow-x:auto}
+ol,ul{padding-left:1.3em}li{margin:.3em 0}code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.step{display:flex;gap:12px;margin:14px 0}.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;line-height:30px;font-weight:700}
+.phone{width:250px;margin:10px auto;border:3px solid #10222b;border-radius:26px;padding:12px;background:#f6f9fb;font-size:12px;line-height:1.4}
+.phone,.phone .card{color:#10222b}.phone .sub{color:#51636d}.chip{display:inline-block;background:#17784b;color:#fff;border-radius:12px;padding:2px 10px}
+.card{background:#fff;border-radius:12px;padding:8px;text-align:center;margin:8px 0}.big{font-size:56px;font-weight:700;color:var(--acc);line-height:1.1}
+.b{display:block;text-align:center;border-radius:8px;padding:9px;margin:6px 0;color:#fff;background:var(--acc);font-size:14px}.b.l{background:#eaf2f6;color:var(--acc)}.b.r{background:#c0392b}
+.pop{position:absolute}.tag{display:inline-block;background:#ffd24d;color:#10222b;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px;font-weight:700;line-height:18px}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 16px}
+</style></head><body><main>
+<h1>アジ計数アプリ 使い方手順書</h1>
+<p class="sub">Androidスマホから、アジ計数装置のカウントを見て、開始・停止などを行うアプリの手順です。<b>このアプリと手順は、まだ実機のスマホで確かめていません</b>。最初は、陸上で、装置とスマホを近づけて試してください。下の画面の絵は、イメージです(実際の見た目とは少し違うことがあります)。</p>
+
+<div class="box"><b>用意するもの</b><ul><li>アジ計数装置(電源を入れたもの。起動に数十秒かかります)</li><li>Android 8.0 以上のスマホ</li><li>アプリのファイル <code>aji-counter-debug.apk</code></li><li>装置の暗証番号(PIN)。設定していれば。</li></ul></div>
+
+<h2>1 アプリを入れる(最初の1回だけ)</h2>
+<div class="step"><div class="n">1</div><div>APKファイルを、スマホに保存します(メールやクラウドで送る、パソコンからUSBで入れる、など)。</div></div>
+<div class="step"><div class="n">2</div><div>スマホの「ファイル」アプリで、そのファイルをタップします。</div></div>
+<div class="step"><div class="n">3</div><div>「この提供元のアプリを許可しますか」と出たら、<b>設定を開いて許可</b>し、戻って「インストール」を押します。</div></div>
+<div class="step"><div class="n">4</div><div>「Play プロテクト」の警告が出たら、「そのままインストール」を選びます(このアプリは、ストアに出していない、試作版のためです)。</div></div>
+<div class="step"><div class="n">5</div><div>ホーム画面に「アジ計数」が出ます。</div></div>
+<div class="box warn">許可は、インストールが終わったら、元に戻して構いません。出どころの分からないAPKは、入れないでください。</div>
+
+<h2>2 装置につなぐ(使うたびに)</h2>
+<p>つなぎ方は2通りです。<b>使う場所(船の上、陸の上、店舗など)のWi-Fiがあれば①、無ければ②</b>です。</p>
+<h3>① 同じWi-Fiにつなぐ</h3>
+<ol><li>装置の電源を入れます。1分ほど待ちます。装置が、設定したWi-Fiに自分でつながります。</li><li>スマホを、<b>同じWi-Fi</b>につなぎます。</li><li>アプリを開きます。画面の上の表示が「接続中…」から、「待機中」に変われば、つながっています。</li></ol>
+<h3>② 装置自身のWi-Fiにつなぐ(Wi-Fiが無い所)</h3>
+<ol><li>装置の電源を入れて、1分ほど待ちます。装置のWi-Fiが出ます。</li><li>スマホの設定で、Wi-Fi名 <code>aji-counter</code> を選びます。パスワードは、装置の箱に貼ったラベルのものです(<code>secrets.py</code> の <code>AP_PASSWORD</code> で決めた場合は、その値)。</li><li>「このWi-Fiはインターネットに接続されていません」と出たら、<b>「接続したままにする」</b>を選びます。</li><li>アプリを開きます。アプリは、接続先を自動で <code>192.168.4.1</code> に切り替えます。</li></ol>
+<div class="box">アプリは、通信をWi-Fi側に固定するようにしてあります(インターネットが無いWi-Fiでも、携帯回線に回らないように)。それでもつながらないときは、一度、スマホのモバイルデータを切ってみてください。</div>
+
+<h2>3 画面の見方</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center">
+<div class="phone">
+<b>アジ計数</b><br><span class="chip">計数中 <span class="tag">1</span></span>
+<div style="background:#fff4e0;color:#7a4a00;border-radius:8px;padding:5px;margin:6px 0">窓が汚れています(65%)。掃除してください。 <span class="tag">2</span></div>
+<div class="card"><div class="sub">カウント(匹)</div><div class="big">128</div><span class="tag">3</span><br>前進 129 / 後退 1 ・ 毎分 49 匹<br><span class="sub">経過 2:36 ・ 窓のきれいさ 65% ・ 確認が要る通過 4</span> <span class="tag">4</span><br><div style="background:#d5e0e6;border-radius:6px;height:10px;margin:6px 0"><div style="width:64%;height:10px;border-radius:6px;background:#0b6580"></div></div>目標 200 匹 <span class="tag">5</span></div>
+<span class="b r">停止 <span class="tag">6</span></span>
+<div style="display:flex;gap:6px"><span class="b l" style="flex:1">リセット <span class="tag">7</span></span><span class="b l" style="flex:1">目標 <span class="tag">8</span></span></div>
+<span class="b l">基準を取り直す <span class="tag">9</span></span>
+<span class="b l">計数の記録票を印刷 <span class="tag">11</span></span>
+<span style="color:#0b6580">接続設定 ▾ <span class="tag">10</span></span>
+</div>
+<div class="leg" style="flex:1;min-width:260px">
+<div><span class="tag">1</span> 状態。「計数中」(緑)「待機中」(青)「基準を測定中」(黄)「切断」(赤)</div>
+<div><span class="tag">2</span> 注意の表示。窓の汚れ、装置からの警告、目標に達したこと</div>
+<div><span class="tag">3</span> 数えた匹数(前進から後退を引いた数)</div>
+<div><span class="tag">4</span> 前進・後退の数、毎分の匹数、経過時間、窓のきれいさ、確認が要る通過(群れや部分的な通過で、数が不確かな回数)。数えなかった通過(詰まり・向き不明・短すぎ)があれば、その回数が、続けて出ます</div>
+<div><span class="tag">5</span> 目標までの進み具合(目標を決めたときだけ)</div>
+<div><span class="tag">6</span> 開始/停止(計数中は赤い「停止」)</div>
+<div><span class="tag">7</span> カウントを0に戻す</div>
+<div><span class="tag">8</span> 目標の匹数を決める</div>
+<div><span class="tag">9</span> 基準を測り直す</div>
+<div><span class="tag">10</span> 接続先と暗証番号の設定</div>
+<div><span class="tag">11</span> 計数の記録票を印刷(5.5)</div>
+</div></div>
+
+<h2>4 使い方の流れ</h2>
+<h3>計数を始める前に</h3>
+<p><b>魚の体長を合わせます。</b>スマホやパソコンのブラウザで装置の画面を開き、「魚の体長」に、流す魚の平均の体長(mm)を入れて「設定」を押します。既定は 170 で、平均 15 cm の日は 150、20 cm の日は 190 が目安です(アプリからは変えられません)。重なって通る魚を何匹と数えるかに使うので、実際の大きさと違うと、数がずれます。停止中だけ変えられます。</p>
+<ol><li>管に、水だけを流します(魚は入れない)。</li><li>アプリの状態が「待機中」になるのを待ちます(「基準を測定中」の間は、黄色。数秒〜数十秒)。</li><li>「窓のきれいさ」が <b>70%以上</b>かを見ます。低ければ、管の窓を掃除します。</li><li>前回の数が残っていたら、「リセット」で0に戻します。</li></ol>
+<h3>数える</h3>
+<ol><li>「開始」を押します(ボタンが赤い「停止」に変わり、状態が「計数中」になります)。</li><li>魚を流します。魚が通るたびに、数が増えます。</li><li>終わったら、「停止」を押します。数は、そのまま残ります。</li><li>数を記録します(画面を写真に撮る、書き留める)。</li></ol>
+<h3>目標の匹数を決めて数える(例: 200匹で自動停止)</h3>
+<ol><li>「目標」を押して、200 と入れ、「設定」を押します。</li><li>「開始」を押します。進み具合の棒が伸びます。</li><li>目標に達すると、<b>装置が自分で計数を止め</b>、スマホが震えます(バイブレーション)。画面に「目標の匹数に達しました」と出ます。</li><li>目標をやめるときは、「目標」で 0 を入れます。</li></ol>
+<h3>基準を取り直す</h3>
+<p>窓を掃除したあとや、水が変わって数がおかしいときは、<b>管から魚を全部出して</b>から、「基準を取り直す」を押します。確認が出るので「はい」を選びます。計数中は、先に停止します。</p>
+
+<h2>5 暗証番号(PIN)と接続設定</h2>
+<ul><li>装置には、暗証番号(PIN)が決まっています(箱のラベルの値。<code>secrets.py</code> の <code>PIN</code> で決めた場合は、その値)。開始・停止・リセットなどの操作に、暗証番号が要ります。カウントの表示だけなら、要りません。</li><li>画面の下の「接続設定 ▾」を開き、暗証番号を入れて「保存して接続」を押します。1回入れれば、スマホに覚えられます。</li><li>暗証番号が違うと、状態に「PINが違います」と出ます。</li><li>接続先は、普通は変えなくて構いません(<code>aji-counter.local</code>)。つながらないWi-Fiでは、装置のIPアドレス(例: <code>192.168.0.23</code>)を入れる方法もあります。</li></ul>
+
+<h2>5.5 計数の記録票を印刷する</h2>
+<p>計数が終わったあと、結果を紙(またはPDF)に残せます。画面の「計数の記録票を印刷」を押します。</p>
+<ol><li><b>先に計数を止めます</b>(計数中のまま印刷すると、「暫定値」の枠が付きます)。</li><li>「計数の記録票を印刷」を押し、<b>計数した人の名前</b>、相手先・ロット等(任意)、備考(任意)を入れて「印刷」を押します。</li><li>スマホの印刷画面が開きます。プリンタ(Wi-Fi、または印刷サービス)を選んで印刷するか、「PDFとして保存」を選びます。</li><li>印刷した紙に、<b>手数えの数</b>(した場合)と、<b>署名</b>(計数した人、立会人)を書き込みます。</li></ol>
+<p>記録票には、計数結果、前進/後退、経過時間、目標、確認が要る通過、数えなかった通過(詰まり・向き不明・短すぎ)、窓のきれいさ、装置の警告、記録日時、記録番号、照合コードが載ります。見本のPDFは、<a href="../design/technical-reference.html">技術資料の第13章</a>から保存できます。</p>
+<div class="box warn"><b>記録票でできないこと</b><ul><li>これは、装置の表示を記録した紙です。<b>計量法の検定・認証を受けた計量器の証明ではありません</b>。取引や、法的な証明が必要なときは、手数えや、検定を受けた計量などを併用してください(記録票にも、そう印字されます)。</li><li>日時は、<b>スマホの時計</b>の値です。時計がずれていれば、そのまま印字されます。</li><li>照合コードは、印刷内容を、手元の記録と見比べるためのもので、<b>改ざんを防ぐ署名ではありません</b>。</li><li>数の精度は、実際の魚では未確認です(目標は ±3〜5%)。</li><li>印刷や PDF 保存の動作は、実機のスマホで確認していません。</li></ul></div>
+<h2>6 困ったとき</h2>
+<div class="tw"><table><tr><th>症状</th><th>原因と対処</th></tr>
+<tr><td>赤い「切断」のまま</td><td>(1) 装置の電源と、起動の待ち時間(1分)。(2) スマホのWi-Fiが、装置のWi-Fi(<code>aji-counter</code>)か、装置と同じWi-Fiか。(3) 「接続したままにする」を選んだか。(4) モバイルデータを切る。(5) 画面の下の「接続先」の表示を見る。</td></tr>
+<tr><td>「基準を測定中」から変わらない</td><td>管の中に魚や泡がある、または、受光が弱い、窓が汚れている。管を水だけにして、窓を掃除し、「基準を取り直す」を押す。装置を再起動してもよい。</td></tr>
+<tr><td>「開始」が押せない(灰色)</td><td>装置が、まだ起動中、または基準を測定中。状態が「待機中」になるまで待つ。</td></tr>
+<tr><td>「PINが違います」</td><td>接続設定で、暗証番号を入れ直す。</td></tr>
+<tr><td>窓の表示が70%未満</td><td>管の窓が汚れている。掃除して、基準を取り直す。</td></tr>
+<tr><td>数が合わない</td><td>魚の流速(0.5 m/s 以上)、窓の汚れ、基準の取り直し、確認が要る通過の数を見る。群れや気泡が多いと、数が合いにくくなります(<a href="../design/technical-reference.html">技術資料</a>の第10章)。</td></tr>
+<tr><td>印刷の画面が出ない、文字化けする</td><td>スマホに、印刷サービス(Android標準、またはプリンタ会社のアプリ)が入っているか。「PDFとして保存」で試す。出ない場合は、症状と機種を知らせてください(実機で未確認)。</td></tr>
+<tr><td>数えている途中でアプリを閉じた</td><td>数えるのは<b>装置</b>なので、止まりません。アプリを開き直せば、続きの数が見えます。</td></tr>
+<tr><td>装置の電源を切った・落ちた</td><td>数は消えます。電源が入れ直ると、0から始まります。</td></tr></table></div>
+
+<h2>7 使うときの注意</h2>
+<ul><li>電源を入れてすぐは、基準の測定があります。測定の間は、管に魚を流さないでください。</li><li>画面は、アプリが開いている間、点いたままになります。バッテリーに注意してください。</li><li>スマホやアプリで、装置の数を書き換えることは、リセットと目標の設定以外はできません。</li><li>電波は、金属の船体や棚、水のそばで、届きにくくなります。スマホは、装置の近く(数メートル以内)に置いてください。</li></ul>
+<div class="box warn"><b>この手順書で未確認のこと</b> アプリを実機のスマホで動かしていません。画面の絵は、イメージです。Wi-Fi の固定、バイブレーション、PIN の動作は、実機で確認が要ります。うまく動かない場合は、症状を知らせてください。</div>
+<div class="relbox" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0;font-size:15px;line-height:1.7"><b>関連資料</b><ul style="margin:6px 0 0;padding-left:1.2em"><li><a href="../overview/overview-for-fishers.html">アジ計数装置のしくみ</a> — しくみと全体の流れ</li><li><a href="../design/technical-reference.html">技術資料(エンジニア向け)</a> — 回路、部品表、コード、3Dデータ、検証、Androidアプリ</li><li><a href="assembly.html">組み立て手順書</a> — つくる順番</li><li><a href="priority-measurements.html">最優先3項目の測定手順書</a> — 素子寸法・光電流・魚の遮光の測定(記録シート、購入リスト付き)</li><li><a href="hardware-verification.html">実機確認手順書</a> — 段階1〜8の実機確認</li></ul></div></main></body></html>

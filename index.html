@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アジ計数装置 資料</title>
+<meta name="description" content="生きたアジを水と一緒に透明な管へ流し、赤外線の光のカーテンで1匹ずつ数える装置の資料(しくみ、購入リスト、組み立て、配線、実機確認、アプリ、技術資料)">
+<style>
+:root{--ink:#14303b;--sub:#4b6672;--bg:#f2f7f9;--card:#fff;--line:#d3e2e8;--deep:#0b6580;--mid:#4fa3bb;--pale:#7cc3d6;--warm:#f2a33a;--ok:#2e8b57}
+@media (prefers-color-scheme:dark){:root{--ink:#e6f1f5;--sub:#9fb8c2;--bg:#0d1b21;--card:#14262e;--line:#244350}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#08485c 0%,#0b6580 55%,#2a8fb0 100%);padding:3.2rem 1.2rem 5.5rem}
+.hero .in{max-width:62rem;margin:0 auto;position:relative;z-index:2;display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.logo{width:92px;height:92px;border-radius:22px;box-shadow:0 6px 20px #0006;flex:none}
+.hero h1{margin:0;font-size:clamp(1.7rem,4.6vw,2.6rem);letter-spacing:.04em;line-height:1.3}
+.hero p{margin:.5rem 0 0;font-size:clamp(.98rem,2.4vw,1.12rem);max-width:40rem;color:#e3f4fa}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chip{background:#ffffff26;border:1px solid #ffffff55;border-radius:99px;padding:.15rem .8rem;font-size:.85rem}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;z-index:1}
+.beams{position:absolute;right:4%;top:0;bottom:0;width:230px;opacity:.28;z-index:1}
+main{max-width:62rem;margin:-2.2rem auto 0;padding:0 1.2rem 3rem;position:relative;z-index:3}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin-bottom:1.6rem}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;box-shadow:0 4px 14px #0b658018}
+.fact b{display:block;font-size:1.35rem;color:var(--deep)} .fact span{font-size:.85rem;color:var(--sub)}
+@media (prefers-color-scheme:dark){.fact b{color:var(--pale)}}
+.status{background:#fff6e0;border:1px solid #f0d58a;color:#5d4200;border-radius:12px;padding:.7rem 1rem;margin-bottom:2rem;font-size:.92rem}
+@media (prefers-color-scheme:dark){.status{background:#3a2f12;border-color:#6b5520;color:#f3dca0}}
+h2.sec{font-size:1.15rem;margin:2rem 0 .8rem;display:flex;align-items:center;gap:.6rem}
+h2.sec .step{width:2rem;height:2rem;border-radius:50%;background:var(--deep);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18.5rem,1fr));gap:1rem}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem 1.1rem;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--mid))}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0b658026;outline:none}
+.card .ic{font-size:1.9rem;line-height:1}
+.card h3{margin:.4rem 0 .25rem;font-size:1.08rem}
+.card p{margin:0;font-size:.9rem;color:var(--sub)}
+.card ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.86rem;color:var(--sub)}
+.card .go{display:inline-block;margin-top:.7rem;font-size:.86rem;font-weight:600;color:var(--deep)}
+@media (prefers-color-scheme:dark){.card .go{color:var(--pale)}}
+.tag{display:inline-block;font-size:.72rem;border-radius:9px;padding:0 .5rem;background:#e3f1f6;color:#0b5a73;margin-left:.4rem;vertical-align:middle}
+@media (prefers-color-scheme:dark){.tag{background:#1e3d49;color:#9fd8ea}}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem;color:var(--sub);margin:.3rem 0 1.2rem}
+.flow i{font-style:normal;color:var(--mid)}
+footer{max-width:62rem;margin:0 auto;padding:1.2rem;color:var(--sub);font-size:.82rem;border-top:1px solid var(--line)}
+</style></head><body>
+<header class="hero">
+<svg class="beams" viewBox="0 0 230 300" aria-hidden="true"><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 40H220M10 80H220M10 120H220M10 160H220M10 200H220M10 240H220"/></g><g fill="#fff"><circle cx="10" cy="40" r="5"/><circle cx="10" cy="80" r="5"/><circle cx="10" cy="120" r="5"/><circle cx="10" cy="160" r="5"/><circle cx="10" cy="200" r="5"/><circle cx="10" cy="240" r="5"/></g></svg>
+<div class="in">
+<svg class="logo" viewBox="0 0 108 108" role="img" aria-label="アジ計数ロゴ"><rect width="108" height="108" fill="#0B6580"/><path d="M51.4,36.0 C46.6,28.0 35.4,24.8 24.2,29.6 L14.6,24.8 L17.8,36.0 L14.6,47.2 L24.2,42.4 C35.4,47.2 46.6,44.0 51.4,36.0 Z" fill="#7CC3D6"/><path d="M88.8,31.0 C85.2,25.0 76.8,22.6 68.4,26.2 L61.2,22.6 L63.6,31.0 L61.2,39.4 L68.4,35.8 C76.8,39.4 85.2,37.0 88.8,31.0 Z" fill="#4FA3BB"/><path d="M30 76H78M30 86H78M30 66H78" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/></svg>
+<div><h1>アジ計数装置 資料</h1>
+<p>生きたアジを水と一緒に透明な管へ流し、<b>赤外線の光のカーテン</b>を何匹通ったかで、1 匹ずつ数える装置です。数はスマホに表示され、記録票も残せます。</p>
+<div class="chips"><span class="chip">🐟 アジを 1 匹ずつ数える</span><span class="chip">📱 スマホで見る</span><span class="chip">🧾 記録票を印刷</span><span class="chip">📍 船の上・陸の上・店舗で</span></div></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 35 C960 70 1200 5 1440 40 L1440 70 L0 70Z" fill="var(--bg)"/></svg>
+</header>
+<main>
+<div class="facts">
+<div class="fact"><b>±5%</b><span>目標の精度(手で数えた数との差)</span></div>
+<div class="fact"><b>2 面 × 8 本</b><span>光のカーテン。通る向きも見分けます</span></div>
+<div class="fact"><b>約 2.2〜4.3 万円</b><span>部品代の見込み(税・送料別。多くは仮の価格)</span></div>
+<div class="fact"><b>Wi-Fi</b><span>スマホのアプリやブラウザで、数を見て操作</span></div>
+</div>
+<div class="status"><b>いまの状況:</b> 設計と、パソコン上の試験・シミュレーションまで進んでいます。<b>実際のアジでの精度は、装置を作って、手で数えた数と比べるまで分かりません。</b>各資料にも、確かめていない点を書いています。</div>
+
+<div class="flow"><b>読む順番の目安:</b> しくみ <i>→</i> 買う <i>→</i> 測って確かめる <i>→</i> 作る <i>→</i> 実機で確かめる <i>→</i> 使う</div>
+
+<h2 class="sec"><span class="step">1</span>まず、全体を知る</h2>
+<div class="grid">
+<a class="card" style="--c:#0b6580" href="overview/overview-for-fishers.html"><div class="ic">🌊</div><h3>アジ計数装置のしくみ</h3>
+<p>どうやって 1 匹ずつ数えるのかを、図で説明します。</p>
+<ul><li>光のカーテンを 2 枚通して数える仕組み</li><li>「ためます槽」を入れる理由、泳いで戻っても数え間違えない工夫</li><li>間違いやすい 4 つの場面と対策</li><li>記録票、どれくらい正確か</li></ul><span class="go">読む →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">2</span>買うものを知る</h2>
+<div class="grid">
+<a class="card" style="--c:#f2a33a" href="manuals/purchase-list.html"><div class="ic">🛒</div><h3>購入リスト<span class="tag">購入先・金額</span></h3>
+<p>どこで何を買うか、いくらかかるかの一覧です。</p>
+<ul><li>ブレッドボードで組む場合と、エッチングした基板で組む場合の、それぞれの合計</li><li>購入先ごとの表と、商品へのリンク</li><li>発注の前に確認すること</li></ul><span class="go">見る →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">3</span>作る前に、測って確かめる</h2>
+<div class="grid">
+<a class="card" style="--c:#4fa3bb" href="manuals/priority-measurements.html"><div class="ic">📏</div><h3>最優先 3 項目の測定手順書</h3>
+<p>基板や箱を作る前に、少ない費用で、設計の前提を確かめます。</p>
+<ul><li>A 素子の寸法と、ホルダへのはまり方</li><li>B フォトダイオードの光電流</li><li>C 実際のアジが赤外線を遮るか</li></ul><span class="go">読む →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">4</span>作る</h2>
+<div class="grid">
+<a class="card" style="--c:#2e8b57" href="manuals/assembly.html"><div class="ic">🔧</div><h3>組み立て手順書</h3>
+<p>3D プリントから、水まわりのつなぎ、校正までの手順です。</p>
+<ul><li>3D プリント、主回路、センサ基板とホルダ</li><li>管への取り付け、制御ユニット、水まわり</li><li>初期設定と校正、精度の確かめ方、基板版への作り直し</li></ul><span class="go">読む →</span></a>
+<a class="card" style="--c:#2e8b57" href="manuals/breadboard-wiring.html"><div class="ic">🔌</div><h3>ブレッドボード配線図</h3>
+<p>ブレッドボードで組むときの配線の図と表です。</p>
+<ul><li>Pico W 側と IC 側の、拡大図と全体図</li><li>部品(抵抗・コンデンサ・ジャンパ)の位置</li><li>配線表(69 本)と、組む順番</li></ul><span class="go">見る →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">5</span>実機で確かめる</h2>
+<div class="grid">
+<a class="card" style="--c:#8a6bd1" href="manuals/hardware-verification.html"><div class="ic">✅</div><h3>実機確認手順書<span class="tag">段階 1〜8</span></h3>
+<p>作った装置を、安く・安全に・早く分かる順に確かめます。</p>
+<ul><li>発注前の確認、電源投入前、配線、動作、アプリとの通信</li><li>水・防水、実際の水流と魚での数え方、外光・汚れ・長期</li><li>精度の計算の仕方、知らせてほしいこと</li></ul><span class="go">読む →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">6</span>使う</h2>
+<div class="grid">
+<a class="card" style="--c:#d1568b" href="manuals/app-usage.html"><div class="ic">📱</div><h3>アプリの使い方</h3>
+<p>Android スマホで、数を見て、開始・停止などをする手順です。</p>
+<ul><li>アプリの入れ方、装置へのつなぎ方</li><li>画面の見方、使い方の流れ、暗証番号(PIN)</li><li>計数の記録票の印刷、困ったとき、使うときの注意</li></ul><span class="go">読む →</span></a>
+</div>
+
+<h2 class="sec"><span class="step">+</span>くわしく知りたい人へ</h2>
+<div class="grid">
+<a class="card" style="--c:#546e7a" href="design/technical-reference.html"><div class="ic">📐</div><h3>技術資料<span class="tag">設計の全部</span></h3>
+<p>回路、光学、アルゴリズムなど、設計の中身をまとめた資料です。</p>
+<ul><li>要件と設計値、回路、光学・機構、3D プリント部品、部品表</li><li>走査タイミング、計数アルゴリズム、サンプルコード</li><li>Wi-Fi の操作画面、シミュレーション結果、校正と試験手順</li></ul><span class="go">読む →</span></a>
+</div>
+</main>
+<footer>Copyright (c) 2026 藤守商店. All rights reserved. 閲覧のみ可です。この資料は、試作の途中の内容を含みます。</footer>
+</body></html>

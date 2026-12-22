@@ -1,0 +1,19 @@
+Copyright (c) 2026 藤守商店 (Fujimori Shouten). All rights reserved.
+
+このリポジトリのすべての内容(ファームウェア、Android アプリ、基板・3D 部品の設計、文書、画像、試験結果)は、
+著作権者が権利を保有しています。公開されているのは、閲覧のためです。
+
+書面による著作権者の許可なしに、次のことを禁じます。
+- 複製、改変、翻案、再配布(フォーク先での再公開を含みます)
+- 商用か非商用かを問わない、製造・販売・利用
+- 他の製品、サービス、文書への組み込み
+
+(GitHub の利用規約が認める、閲覧と、GitHub 上のフォークは除きます。)
+この文書は、使用の許諾ではありません。
+
+All rights reserved. The contents of this repository are published for viewing only. Without prior written
+permission of the copyright holder, you may not copy, modify, redistribute, manufacture, sell or otherwise use
+any part of it, commercially or not. No license is granted, except the viewing and forking that the GitHub
+Terms of Service permit.
+
+Contact: https://github.com/fujimorishoten1-beep
